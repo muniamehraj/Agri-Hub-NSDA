@@ -1,25 +1,24 @@
 /* =======================================
-   Agri Hub — Alternate Theme (No custom JS)
-   - Clean, friendly, high-contrast colors
+   Agri Hub — Sand & Teal Theme
    - Bootstrap handles responsiveness
-   - Minimal, reusable utility classes
+   - No custom JavaScript
+   - Clean outlines, soft gradients, clear hierarchy
 ==========================================*/
 :root{
-  /* Color system (different from original) */
-  --primary: #2E5AAC;       /* deep blue */
-  --primary-ink: #1F3F7A;   /* darker shade */
-  --accent: #FF7A59;        /* coral */
-  --bg: #F5F7FB;            /* page background */
-  --surface: #FFFFFF;       /* card/nav background */
-  --ink: #1F2937;           /* body text */
-  --muted: #6B7280;         /* secondary text */
-  --line: rgba(31,41,55,.14);
+  /* Color system (distinct from prior designs) */
+  --primary: #0E7C7B;     /* teal */
+  --primary-ink: #0A5756; /* deeper teal */
+  --accent: #E76F51;      /* warm coral accent */
+  --bg: #FAF7F2;          /* sand page background */
+  --surface: #FFFFFF;     /* card / nav background */
+  --ink: #1F2A37;         /* text */
+  --muted: #6B7280;       /* secondary text */
+  --line: rgba(15, 23, 42, .12);
 
-  /* Radii & shadow */
-  --radius: 12px;
+  --radius: 14px;
   --chip-radius: 999px;
-  --shadow-sm: 0 2px 10px rgba(0,0,0,.06);
-  --shadow:   0 10px 30px rgba(0,0,0,.08);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,.05);
+  --shadow: 0 10px 28px rgba(0,0,0,.08);
 }
 
 /* Base */
@@ -28,16 +27,13 @@ html{scroll-behavior:smooth}
 body{
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* Typography */
-h1,h2,h3,.navbar-brand{
-  font-weight: 800;
-  letter-spacing: .2px;
-}
+h1,h2,h3,.navbar-brand{font-weight:800; letter-spacing:.2px}
 .lead{color:var(--muted)}
 
 /* Navbar */
@@ -45,43 +41,42 @@ h1,h2,h3,.navbar-brand{
   background: var(--surface) !important;
   border-bottom: 1px solid var(--line);
 }
-.navbar-brand{
-  color: var(--primary) !important;
-}
-.navbar .nav-link{
-  font-weight:600;
-}
+.navbar-brand{color: var(--primary) !important}
+.navbar .nav-link{font-weight:600}
 .navbar .nav-link.active{
   color: var(--primary) !important;
   position: relative;
 }
 .navbar .nav-link.active::after{
-  content:"";
-  position:absolute;
-  left:8px; right:8px; bottom:-10px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg,var(--primary),var(--accent));
+  content:""; position:absolute; left:10px; right:10px; bottom:-10px;
+  height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
 }
 
-/* Hero */
-.hero{
-  position: relative;
-  border-radius: 18px;
-  padding: clamp(2rem, 3.5vw, 3rem);
-  color: #fff;
-  overflow:hidden;
+/* Hero (sunrise wash over sand) */
+.hero-wrap{
+  border-radius: 22px;
+  overflow: hidden;
   box-shadow: var(--shadow);
   background:
-    radial-gradient(1200px 300px at -10% -50%, rgba(255,255,255,.15), transparent 60%),
-    linear-gradient(120deg, var(--primary), var(--primary-ink));
+    radial-gradient(700px 200px at 10% -20%, rgba(231,111,81,.18), transparent 60%),
+    radial-gradient(700px 200px at 90% -30%, rgba(14,124,123,.18), transparent 60%),
+    linear-gradient(180deg, #FFF, #F5EFE6);
 }
-.hero .chips .chip{
+.hero-inner{
+  padding: clamp(2rem, 3.5vw, 3rem);
+}
+.hero-title{color: var(--primary-ink)}
+
+/* Carousel (image edge rounding only) */
+.hero-carousel .carousel-inner{border-radius: 20px; overflow:hidden;}
+
+/* Chips */
+.chips .chip{
   display:inline-block; font-weight:700;
-  padding:.4rem .8rem; border-radius: var(--chip-radius);
-  background: rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.25);
-  color:#fff; margin-right:.5rem; margin-bottom:.5rem;
+  padding:.42rem .8rem; border-radius: var(--chip-radius);
+  background:#fff; border:1px solid var(--line);
+  color: var(--primary-ink); margin:0 .4rem .4rem 0;
 }
 
 /* Cards */
@@ -92,52 +87,36 @@ h1,h2,h3,.navbar-brand{
   box-shadow: var(--shadow-sm);
 }
 .card-title{font-weight:700}
+.soft-raise{transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+.soft-raise:hover{transform:translateY(-2px); box-shadow: var(--shadow)}
 
-/* Soft hover */
-.soft-raise{transition: transform .15s ease, box-shadow .15s ease}
-.soft-raise:hover{transform: translateY(-2px); box-shadow: var(--shadow)}
+/* Feature blip */
+.feature{display:flex; gap:.75rem; align-items:flex-start}
+.feature i{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#fff;font-style:normal;font-weight:800;
+}
 
 /* Buttons */
 .btn-primary{
   background: var(--primary);
   border-color: var(--primary);
 }
-.btn-primary:hover{
-  background: var(--primary-ink);
-  border-color: var(--primary-ink);
-}
-.btn-accent{
-  color:#fff;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.btn-accent:hover{
-  filter: brightness(.95);
-}
-
-/* Badges */
-.badge-soft{
-  background: #fff;
-  border:1px solid var(--line);
-  color: var(--primary-ink);
-  font-weight:700;
-  border-radius: var(--chip-radius);
-  padding:.4rem .75rem;
-}
+.btn-primary:hover{background: var(--primary-ink); border-color: var(--primary-ink)}
+.btn-accent{background: var(--accent); border-color: var(--accent); color:#fff}
+.btn-accent:hover{filter:brightness(.96)}
 
 /* Media */
 img{max-width:100%; height:auto}
 .card-img-top,.banner-img{border-radius: calc(var(--radius) - 4px); object-fit: cover}
 
-/* Feature row */
-.feature{
-  display:flex; gap:.75rem; align-items:flex-start;
-}
-.feature i{
-  width:34px; height:34px; border-radius:10px;
-  background: linear-gradient(135deg,var(--primary),var(--accent));
-  display:inline-flex; align-items:center; justify-content:center;
-  color:#fff; font-style:normal; font-weight:800;
+/* Badges */
+.badge-soft{
+  background:#fff; border:1px solid var(--line);
+  color: var(--primary-ink); font-weight:700;
+  border-radius: var(--chip-radius); padding:.4rem .8rem;
 }
 
 /* Footer */
@@ -148,12 +127,5 @@ footer{
 }
 
 /* Utilities */
-.max-w-xl{max-width:44rem}
-.rounded-hero{border-radius:18px}
-.link-underline a{
-  text-decoration: none;
-  border-bottom: 2px solid rgba(46,90,172,.35);
-  padding-bottom:2px;
-}
-/* Tables (optional) */
-.table-clean tr+tr td{border-top:1px solid var(--line)}
+.max-w-xl{max-width: 44rem}
+.section-kicker{font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
