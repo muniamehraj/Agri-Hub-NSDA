@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Agri Hub — Crop Details</title>
-    <meta name="description" content="Quick crop facts in a sand & teal theme."/>
+    <meta name="description" content="Quick crop facts with category filtering (no JavaScript)."/>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
     <link rel="stylesheet" href="css/styles.css" />
+
+    
   </head>
   <body>
     <nav class="navbar navbar-expand-lg navbar-light sticky-top">
@@ -37,20 +39,33 @@
     </div>
 
     <section class="container my-4">
-      <div class="hero-wrap mb-3"><div class="hero-inner">
-        <h1 class="display-6 mb-1">Crop Details</h1>
-        <p class="mb-0">At-a-glance facts for common crops.</p>
-      </div></div>
-
-      <div class="mb-3">
-        <span class="badge-soft">Grains</span>
-        <span class="badge-soft">Fruits</span>
-        <span class="badge-soft">Vegetables</span>
-        <span class="badge-soft">Cash Crops</span>
+      <div class="hero-wrap mb-3">
+        <div class="hero-inner">
+          <h1 class="display-6 mb-1">Crop Details</h1>
+          <p class="mb-0">At-a-glance facts for common crops.</p>
+        </div>
       </div>
 
-      <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4">
+      <!-- Hidden radios MUST be siblings of .crop-grid -->
+      <input class="filter-input" type="radio" name="crop-filter" id="f-all" checked>
+      <label class="btn btn-outline-primary filter-label me-1 mb-2" for="f-all">All</label>
+
+      <input class="filter-input" type="radio" name="crop-filter" id="f-grains">
+      <label class="btn btn-outline-primary filter-label me-1 mb-2" for="f-grains">Grains</label>
+
+      <input class="filter-input" type="radio" name="crop-filter" id="f-fruits">
+      <label class="btn btn-outline-primary filter-label me-1 mb-2" for="f-fruits">Fruits</label>
+
+      <input class="filter-input" type="radio" name="crop-filter" id="f-vegetables">
+      <label class="btn btn-outline-primary filter-label me-1 mb-2" for="f-vegetables">Vegetables</label>
+
+      <input class="filter-input" type="radio" name="crop-filter" id="f-cash">
+      <label class="btn btn-outline-primary filter-label mb-2" for="f-cash">Cash Crops</label>
+
+      <!-- GRID -->
+      <div class="row g-3 crop-grid">
+        <!-- Rice — Grains -->
+        <div class="col-12 col-md-6 col-lg-4" data-cat="Grains">
           <div class="card soft-raise h-100">
             <img src="assets/Crop-Details/Farming-Rice.jpg" class="card-img-top" alt="Rice field" loading="lazy" decoding="async"/>
             <div class="card-body">
@@ -63,9 +78,10 @@
           </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
+        <!-- Mango — Fruits -->
+        <div class="col-12 col-md-6 col-lg-4" data-cat="Fruits">
           <div class="card soft-raise h-100">
-            <img src="assets/Crop-Details/Farming-Mango.jpg" class="card-img-top" alt="Mango" loading="lazy" decoding="async"/>
+            <img src="assets/Crop-Details/Farming-Mango.jpg" class="card-img-top" alt="Mango fruits" loading="lazy" decoding="async"/>
             <div class="card-body">
               <h5 class="card-title">Mango (Fruit)</h5>
               <p class="mb-1"><strong>Soil:</strong> Well-drained, slightly acidic</p>
@@ -76,7 +92,8 @@
           </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
+        <!-- Tomato — Vegetables -->
+        <div class="col-12 col-md-6 col-lg-4" data-cat="Vegetables">
           <div class="card soft-raise h-100">
             <img src="assets/Crop-Details/Farming-Tomato.jpg" class="card-img-top" alt="Tomatoes" loading="lazy" decoding="async"/>
             <div class="card-body">
@@ -89,9 +106,10 @@
           </div>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4">
+        <!-- Jute — Cash Crops -->
+        <div class="col-12 col-md-6 col-lg-4" data-cat="Cash Crops">
           <div class="card soft-raise h-100">
-            <img src="assets/Crop-Details/Farming-Jute.jpg" class="card-img-top" alt="Jute" loading="lazy" decoding="async"/>
+            <img src="assets/Crop-Details/Farming-Jute.jpg" class="card-img-top" alt="Jute plants" loading="lazy" decoding="async"/>
             <div class="card-body">
               <h5 class="card-title">Jute (Cash Crop)</h5>
               <p class="mb-1"><strong>Soil:</strong> Alluvial, moist</p>

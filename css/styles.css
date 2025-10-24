@@ -129,3 +129,22 @@ footer{
 /* Utilities */
 .max-w-xl{max-width: 44rem}
 .section-kicker{font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+
+
+
+ /* Hide the radios, use labels as buttons */
+      .filter-input{ position:absolute; left:-9999px; }
+      .filter-label{ cursor:pointer; }
+      .filter-input:checked + .filter-label{
+        color:#fff;
+        background: var(--primary);
+        border-color: var(--primary);
+      }
+
+      /* Grid show/hide logic — radios must be siblings of .crop-grid */
+      .crop-grid > [data-cat]{ display:none; }           /* hide by default */
+      #f-all:checked        ~ .crop-grid > [data-cat]{ display:block; }
+      #f-grains:checked     ~ .crop-grid > [data-cat="Grains"]{ display:block; }
+      #f-fruits:checked     ~ .crop-grid > [data-cat="Fruits"]{ display:block; }
+      #f-vegetables:checked ~ .crop-grid > [data-cat="Vegetables"]{ display:block; }
+      #f-cash:checked       ~ .crop-grid > [data-cat="Cash Crops"]{ display:block; }
