@@ -1,0 +1,159 @@
+/* =======================================
+   Agri Hub — Alternate Theme (No custom JS)
+   - Clean, friendly, high-contrast colors
+   - Bootstrap handles responsiveness
+   - Minimal, reusable utility classes
+==========================================*/
+:root{
+  /* Color system (different from original) */
+  --primary: #2E5AAC;       /* deep blue */
+  --primary-ink: #1F3F7A;   /* darker shade */
+  --accent: #FF7A59;        /* coral */
+  --bg: #F5F7FB;            /* page background */
+  --surface: #FFFFFF;       /* card/nav background */
+  --ink: #1F2937;           /* body text */
+  --muted: #6B7280;         /* secondary text */
+  --line: rgba(31,41,55,.14);
+
+  /* Radii & shadow */
+  --radius: 12px;
+  --chip-radius: 999px;
+  --shadow-sm: 0 2px 10px rgba(0,0,0,.06);
+  --shadow:   0 10px 30px rgba(0,0,0,.08);
+}
+
+/* Base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1,h2,h3,.navbar-brand{
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+.lead{color:var(--muted)}
+
+/* Navbar */
+.navbar{
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--line);
+}
+.navbar-brand{
+  color: var(--primary) !important;
+}
+.navbar .nav-link{
+  font-weight:600;
+}
+.navbar .nav-link.active{
+  color: var(--primary) !important;
+  position: relative;
+}
+.navbar .nav-link.active::after{
+  content:"";
+  position:absolute;
+  left:8px; right:8px; bottom:-10px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg,var(--primary),var(--accent));
+}
+
+/* Hero */
+.hero{
+  position: relative;
+  border-radius: 18px;
+  padding: clamp(2rem, 3.5vw, 3rem);
+  color: #fff;
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  background:
+    radial-gradient(1200px 300px at -10% -50%, rgba(255,255,255,.15), transparent 60%),
+    linear-gradient(120deg, var(--primary), var(--primary-ink));
+}
+.hero .chips .chip{
+  display:inline-block; font-weight:700;
+  padding:.4rem .8rem; border-radius: var(--chip-radius);
+  background: rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+  color:#fff; margin-right:.5rem; margin-bottom:.5rem;
+}
+
+/* Cards */
+.card{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card-title{font-weight:700}
+
+/* Soft hover */
+.soft-raise{transition: transform .15s ease, box-shadow .15s ease}
+.soft-raise:hover{transform: translateY(-2px); box-shadow: var(--shadow)}
+
+/* Buttons */
+.btn-primary{
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover{
+  background: var(--primary-ink);
+  border-color: var(--primary-ink);
+}
+.btn-accent{
+  color:#fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.btn-accent:hover{
+  filter: brightness(.95);
+}
+
+/* Badges */
+.badge-soft{
+  background: #fff;
+  border:1px solid var(--line);
+  color: var(--primary-ink);
+  font-weight:700;
+  border-radius: var(--chip-radius);
+  padding:.4rem .75rem;
+}
+
+/* Media */
+img{max-width:100%; height:auto}
+.card-img-top,.banner-img{border-radius: calc(var(--radius) - 4px); object-fit: cover}
+
+/* Feature row */
+.feature{
+  display:flex; gap:.75rem; align-items:flex-start;
+}
+.feature i{
+  width:34px; height:34px; border-radius:10px;
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  display:inline-flex; align-items:center; justify-content:center;
+  color:#fff; font-style:normal; font-weight:800;
+}
+
+/* Footer */
+footer{
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* Utilities */
+.max-w-xl{max-width:44rem}
+.rounded-hero{border-radius:18px}
+.link-underline a{
+  text-decoration: none;
+  border-bottom: 2px solid rgba(46,90,172,.35);
+  padding-bottom:2px;
+}
+/* Tables (optional) */
+.table-clean tr+tr td{border-top:1px solid var(--line)}
